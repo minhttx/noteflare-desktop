@@ -54,7 +54,7 @@ bool diff(const QStringList &base, const QStringList &other, QVector<Hunk> &hunk
         hunks.append({startI, i, other.mid(startJ, j - startJ)});
     }
     if (i < n)
-        hunks.append({i, n, {}});
+        hunks.append(Hunk{i, n, {}});
     else if (j < m)
         hunks.append({n, n, other.mid(j)});
     return true;
