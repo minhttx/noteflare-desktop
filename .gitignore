@@ -1,0 +1,6 @@
+build/
+*.user
+*.pro.user
+pkgbuild/src/
+pkgbuild/pkg/
+pkgbuild/*.pkg.tar.*

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+
+# Builds the package from this working tree and installs it, so the app lands
+# in the Omarchy launcher. Releases build from the tagged tarball instead.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root/pkgbuild"
+makepkg -fsi "$@"

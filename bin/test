@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$root/build/tests"
+cd "$root/build/tests"
+qmake6 "$root/tests/noteflare_tests.pro" -o Makefile >/dev/null
+make -j"$(nproc)"
+QT_QPA_PLATFORM=offscreen "$root/build/tests/noteflare_tests" "$@"
